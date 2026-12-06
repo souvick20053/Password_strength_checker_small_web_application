@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<body>
+
+    <div class="container">
+        <div class="card">
+        
+            <h2>Password Strength Checker</h2>
+
+            <p class="subtitle">
+                Check how secure your password is
+            </p>
+
+            <form action="/" method="POST">
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter Password...."
+                    required
+                >
+                <br><br>
+                <button type="submit">
+                    Check Password
+                </button>
+
+            </form>
+            <br><br>
+            {% if result %}
+                <div class="result">
+                    <h3>{{ result }}</h3>
+                </div>
+            {% endif %}
+
+            <div class="footer">
+                Secure your digital world
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
